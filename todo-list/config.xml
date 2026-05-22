@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.examen.todolist" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0" xmlns:android="http://schemas.android.com/apk/res/android">
+    <name>To-Do List</name>
+    <description>
+        Gestionnaire de tâches professionnel avec traçabilité des tâches terminées. Développé avec Apache Cordova et Framework7.
+    </description>
+    <author email="lahabdoulaye174@gmail.com" href="https://github.com/">
+        Examen Dev Mobile
+    </author>
+    <content src="index.html" />
+
+    <access origin="*" />
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+    <allow-navigation href="*" />
+
+    <preference name="Orientation" value="portrait" />
+    <preference name="Fullscreen" value="false" />
+    <preference name="BackgroundColor" value="0xff1A73E8" />
+    <preference name="StatusBarOverlaysWebView" value="false" />
+    <preference name="StatusBarBackgroundColor" value="#1A73E8" />
+    <preference name="StatusBarStyle" value="lightcontent" />
+    <preference name="SplashScreenDelay" value="1500" />
+    <preference name="AutoHideSplashScreen" value="true" />
+    <preference name="FadeSplashScreen" value="true" />
+    <preference name="FadeSplashScreenDuration" value="500" />
+    <preference name="AndroidWindowSplashScreenAnimatedIcon" value="res/screen/android/splash-icon.png" />
+    <preference name="AndroidWindowSplashScreenBackground" value="#1A73E8" />
+
+    <platform name="android">
+        <preference name="android-minSdkVersion" value="24" />
+        <preference name="android-targetSdkVersion" value="36" />
+
+        <icon density="ldpi"    src="res/icon/android/icon-ldpi.png"    />
+        <icon density="mdpi"    src="res/icon/android/icon-mdpi.png"    />
+        <icon density="hdpi"    src="res/icon/android/icon-hdpi.png"    />
+        <icon density="xhdpi"   src="res/icon/android/icon-xhdpi.png"   />
+        <icon density="xxhdpi"  src="res/icon/android/icon-xxhdpi.png"  />
+        <icon density="xxxhdpi" src="res/icon/android/icon-xxxhdpi.png" />
+
+        <config-file target="AndroidManifest.xml" parent="/manifest">
+            <uses-permission android:name="android.permission.INTERNET" />
+            <uses-permission android:name="android.permission.VIBRATE" />
+        </config-file>
+    </platform>
+</widget>

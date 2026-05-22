@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: gap: https://ssl.gstatic.com 'unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; media-src *; img-src 'self' data: content: blob:; connect-src 'self' data:; font-src 'self' data:;">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="msapplication-tap-highlight" content="no">
+  <meta name="viewport" content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width, viewport-fit=cover">
+  <meta name="theme-color" content="#1A73E8">
+  <title>To-Do List</title>
+
+  <link rel="stylesheet" href="lib/framework7-bundle.min.css">
+  <link rel="stylesheet" href="lib/framework7-icons.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+  <div id="app">
+    <div class="statusbar"></div>
+    <div class="view view-main view-init safe-areas" data-url="/"></div>
+  </div>
+
+  <!-- HOME PAGE -->
+  <script type="text/html" id="page-home">
+    <div class="page page-home no-navbar" data-name="home">
+
+      <!-- Bottom tabs -->
+      <div class="toolbar toolbar-bottom tabbar tabbar-labels">
+        <div class="toolbar-inner">
+          <a href="#tab-active" class="tab-link tab-link-active">
+            <i class="icon f7-icons">list_bullet</i>
+            <span class="tabbar-label">En cours</span>
+          </a>
+          <a href="#tab-done" class="tab-link">
+            <i class="icon f7-icons">checkmark_seal_fill</i>
+            <span class="tabbar-label">Terminées</span>
+          </a>
+          <a href="#tab-stats" class="tab-link">
+            <i class="icon f7-icons">chart_pie_fill</i>
+            <span class="tabbar-label">Stats</span>
+          </a>
+          <a href="#tab-settings" class="tab-link">
+            <i class="icon f7-icons">gear_alt_fill</i>
+            <span class="tabbar-label">Réglages</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- FAB -->
+      <div class="fab fab-extended fab-right-bottom">
+        <a href="#" onclick="window.goAdd(event)" aria-label="Ajouter une tâche">
+          <i class="icon f7-icons">plus</i>
+          <div class="fab-text">Ajouter</div>
+        </a>
+      </div>
+
+      <div class="page-content tabs">
+
+        <!-- Hero -->
+        <div class="page-hero">
+          <h1 id="hero-title">Mes Tâches</h1>
+          <div class="subtitle" id="hero-subtitle">0 tâche en cours</div>
+        </div>
+
+        <!-- TAB: En cours -->
+        <div id="tab-active" class="tab tab-active">
+          <div id="active-content"></div>
+          <div id="empty-active" class="empty-state-wrap" style="display:none">
+            <div class="empty-state">
+              <div class="empty-illustration">
+                <svg viewBox="0 0 120 120" width="120" height="120">
+                  <circle cx="60" cy="60" r="48" fill="var(--brand-soft)"/>
+                  <path d="M 45 60 L 56 71 L 78 49" stroke="var(--brand)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </svg>
+              </div>
+              <h3>Tout est fait !</h3>
+              <p>Aucune tâche en cours.<br>Profitez de votre journée ou ajoutez-en une nouvelle.</p>
+              <a href="#" onclick="window.goAdd(event)" class="button button-fill button-large color-blue">Ajouter une tâche</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: Terminées -->
+        <div id="tab-done" class="tab">
+          <div id="done-content"></div>
+          <div id="empty-done" class="empty-state-wrap" style="display:none">
+            <div class="empty-state">
+              <i class="f7-icons size-72">checkmark_seal</i>
+              <h3>Aucune tâche terminée</h3>
+              <p>Les tâches que vous accomplirez apparaîtront ici avec leur horodatage.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: Statistiques -->
+        <div id="tab-stats" class="tab">
+          <div class="stats-cards">
+            <div class="stats-card stats-active">
+              <div class="stats-icon"><i class="f7-icons">list_bullet</i></div>
+              <div class="stats-value" id="stat-active">0</div>
+              <div class="stats-label">En cours</div>
+            </div>
+            <div class="stats-card stats-done">
+              <div class="stats-icon"><i class="f7-icons">checkmark_seal_fill</i></div>
+              <div class="stats-value" id="stat-done">0</div>
+              <div class="stats-label">Terminées</div>
+            </div>
+            <div class="stats-card stats-overdue">
+              <div class="stats-icon"><i class="f7-icons">exclamationmark_triangle_fill</i></div>
+              <div class="stats-value" id="stat-overdue">0</div>
+              <div class="stats-label">En retard</div>
+            </div>
+            <div class="stats-card stats-today">
+              <div class="stats-icon"><i class="f7-icons">calendar_today</i></div>
+              <div class="stats-value" id="stat-today">0</div>
+              <div class="stats-label">Aujourd'hui</div>
+            </div>
+          </div>
+
+          <div class="block-title">Productivité cette semaine</div>
+          <div class="weekly-chart" id="weekly-chart"></div>
+
+          <div class="block-title">Répartition par liste</div>
+          <div class="list-distribution" id="list-distribution"></div>
+        </div>
+
+        <!-- TAB: Réglages -->
+        <div id="tab-settings" class="tab">
+          <div class="block-title block-title-large">Apparence</div>
+          <div class="list inset">
+            <ul>
+              <li>
+                <div class="item-content">
+                  <div class="item-media"><i class="f7-icons color-blue">moon_fill</i></div>
+                  <div class="item-inner">
+                    <div class="item-title">Mode sombre</div>
+                    <div class="item-after">
+                      <label class="toggle toggle-init color-blue" id="toggle-dark">
+                        <input type="checkbox" />
+                        <span class="toggle-icon"></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="block-title block-title-large">Données</div>
+          <div class="list inset">
+            <ul>
+              <li>
+                <a href="#" id="btn-seed" class="item-link item-content">
+                  <div class="item-media"><i class="f7-icons color-blue">sparkles</i></div>
+                  <div class="item-inner">
+                    <div class="item-title">Charger des tâches d'exemple</div>
+                    <div class="item-after">6 tâches</div>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a href="#" id="btn-clear-done" class="item-link item-content">
+                  <div class="item-media"><i class="f7-icons color-blue">trash_circle_fill</i></div>
+                  <div class="item-inner">
+                    <div class="item-title">Vider les tâches terminées</div>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a href="#" id="btn-clear-all" class="item-link item-content text-color-red">
+                  <div class="item-media"><i class="f7-icons color-red">trash_fill</i></div>
+                  <div class="item-inner">
+                    <div class="item-title">Tout supprimer</div>
+                  </div>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="block-title block-title-large">À propos</div>
+          <div class="list inset">
+            <ul>
+              <li class="item-content">
+                <div class="item-media"><i class="f7-icons color-blue">info_circle_fill</i></div>
+                <div class="item-inner">
+                  <div class="item-title">Version</div>
+                  <div class="item-after">1.0.0</div>
+                </div>
+              </li>
+              <li class="item-content">
+                <div class="item-media"><i class="f7-icons color-blue">hammer_fill</i></div>
+                <div class="item-inner">
+                  <div class="item-title">Construit avec</div>
+                  <div class="item-after">Cordova · F7</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="block text-align-center" style="margin-bottom:100px">
+            <p class="text-color-gray" style="font-size:13px">Examen Développement Mobile · 2026</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </script>
+
+  <!-- ADD / EDIT TASK PAGE -->
+  <script type="text/html" id="page-edit">
+    <div class="page" data-name="edit">
+      <div class="navbar navbar-flat">
+        <div class="navbar-bg"></div>
+        <div class="navbar-inner">
+          <div class="left">
+            <a href="#" class="link back icon-only">
+              <i class="icon f7-icons">arrow_left</i>
+            </a>
+          </div>
+          <div class="title" id="edit-title">Nouvelle tâche</div>
+          <div class="right">
+            <a href="#" class="link" id="btn-save">Enregistrer</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-content">
+
+        <div class="block-title">Que faut-il faire ?</div>
+        <div class="task-title-card">
+          <input type="text" id="input-title" placeholder="Description de la tâche..." maxlength="120">
+        </div>
+
+        <div class="block-title">Détails</div>
+        <div class="list detail-list">
+          <ul>
+            <li class="item-content item-input">
+              <div class="item-media"><i class="f7-icons">doc_text</i></div>
+              <div class="item-inner">
+                <div class="item-title item-label">Notes (optionnel)</div>
+                <div class="item-input-wrap">
+                  <textarea id="input-notes" rows="2" placeholder="Détails supplémentaires"></textarea>
+                </div>
+              </div>
+            </li>
+            <li class="item-content item-input">
+              <div class="item-media"><i class="f7-icons">calendar</i></div>
+              <div class="item-inner">
+                <div class="item-title item-label">Échéance (optionnel)</div>
+                <div class="item-input-wrap">
+                  <input type="datetime-local" id="input-due">
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="block-title">Priorité</div>
+        <div class="priority-grid">
+          <button type="button" class="priority-card" data-prio="low">
+            <span class="prio-dot prio-low"></span>
+            <span class="prio-label">Faible</span>
+          </button>
+          <button type="button" class="priority-card active" data-prio="medium">
+            <span class="prio-dot prio-medium"></span>
+            <span class="prio-label">Moyenne</span>
+          </button>
+          <button type="button" class="priority-card" data-prio="high">
+            <span class="prio-dot prio-high"></span>
+            <span class="prio-label">Haute</span>
+          </button>
+        </div>
+
+        <div class="block-title">Liste</div>
+        <div class="list-grid" id="list-picker">
+          <button type="button" class="list-pill active" data-list="Personnel"><span class="list-dot" style="background:#22C55E"></span>Personnel</button>
+          <button type="button" class="list-pill" data-list="Travail"><span class="list-dot" style="background:#1A73E8"></span>Travail</button>
+          <button type="button" class="list-pill" data-list="Courses"><span class="list-dot" style="background:#F97316"></span>Courses</button>
+          <button type="button" class="list-pill" data-list="Maison"><span class="list-dot" style="background:#A855F7"></span>Maison</button>
+        </div>
+
+        <div class="block">
+          <button id="btn-save-large" class="button button-fill button-large color-blue">
+            <i class="f7-icons" style="margin-right:8px">checkmark</i>
+            Enregistrer la tâche
+          </button>
+        </div>
+        <div class="block" style="margin-bottom:80px">
+          <a href="#" class="button button-tonal button-large color-gray back">Annuler</a>
+        </div>
+      </div>
+    </div>
+  </script>
+
+  <script src="cordova.js"></script>
+  <script src="lib/framework7-bundle.min.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,665 @@
+/* ============================================================
+   Calculateur IMC — Design system (cohérent avec Gestion des Contacts)
+   ============================================================ */
+
+:root {
+  --brand: #1A73E8;
+  --brand-dark: #1557B0;
+  --brand-light: #4A90E2;
+  --brand-soft: rgba(26, 115, 232, 0.10);
+  --brand-rgb: 26, 115, 232;
+
+  --bg: #F5F5F7;
+  --surface: #FFFFFF;
+  --surface-2: #EEEEF2;
+  --text: #0F172A;
+  --text-2: #475569;
+  --text-3: #94A3B8;
+  --border: rgba(15, 23, 42, 0.08);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+
+  /* BMI category colors */
+  --bmi-underweight: #6BA3F0;
+  --bmi-normal:      #22C55E;
+  --bmi-overweight:  #EAB308;
+  --bmi-obese-1:     #F97316;
+  --bmi-obese-2:     #EF4444;
+  --bmi-obese-3:     #B91C1C;
+}
+
+:root, .color-theme-blue, .color-blue {
+  --f7-theme-color: var(--brand);
+  --f7-theme-color-rgb: var(--brand-rgb);
+  --f7-theme-color-shade: var(--brand-dark);
+  --f7-theme-color-tint: var(--brand-light);
+}
+
+html, body { background: var(--bg); }
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.page, .page-content { background: var(--bg); }
+
+/* When a page has no navbar, the page-content starts at the very top */
+.page.no-navbar > .page-content {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.page.no-navbar > .navbar { display: none; }
+
+/* Big hero title */
+.page-hero {
+  padding: 18px 20px 14px;
+  background: var(--bg);
+}
+.page-hero h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  line-height: 1.15;
+}
+.page-hero .subtitle {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+/* Block title */
+.block-title {
+  padding: 18px 20px 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.block-title-large {
+  font-size: 14px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text);
+  font-weight: 700;
+  padding: 22px 20px 8px;
+}
+
+/* ============================================================
+   Flat list (form + history)
+   ============================================================ */
+.list.detail-list,
+.list.detail-list ul,
+.list.detail-list li,
+.list.detail-list form,
+.list.detail-list > ul {
+  background: transparent !important;
+  background-color: transparent !important;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  --f7-list-bg-color: transparent;
+}
+.list.detail-list ul::before, .list.detail-list ul::after,
+.list.detail-list::before, .list.detail-list::after,
+.list.detail-list li::before, .list.detail-list li::after { display: none !important; }
+.list.detail-list .item-content,
+.list.detail-list .item-content.item-input,
+.list.detail-list .item-link {
+  background: transparent !important;
+  padding: 6px 20px;
+  min-height: 56px;
+  align-items: center;
+}
+.list.detail-list .item-media {
+  width: 28px;
+  margin-right: 18px;
+  align-self: center;
+}
+.list.detail-list .item-media .f7-icons {
+  font-size: 22px;
+  color: var(--text-3);
+}
+.list.detail-list .item-inner {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  min-height: 48px;
+}
+.list.detail-list .item-title.item-label {
+  font-size: 13px;
+  color: var(--text-3);
+  font-weight: 400;
+  margin-bottom: 2px;
+}
+.list.detail-list input,
+.list.detail-list textarea {
+  font-size: 16px;
+  color: var(--text) !important;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  padding: 0;
+}
+.list.detail-list input::placeholder { color: var(--text-3); }
+.list.detail-list .item-input-wrap {
+  background: transparent !important;
+  padding: 0;
+}
+.list.detail-list .item-input-wrap::before,
+.list.detail-list .item-input-wrap::after { display: none !important; }
+
+/* Inset list (Settings tab — keeps the card look) */
+.list.inset {
+  --f7-list-inset-side-margin: 12px;
+  --f7-list-inset-border-radius: 16px;
+}
+.list.inset ul { background: var(--surface); }
+.list.inset .item-media .f7-icons { font-size: 22px; }
+
+/* Buttons */
+.button-large {
+  --f7-button-large-height: 50px;
+  border-radius: 14px !important;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.button-fill {
+  background: var(--brand);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(var(--brand-rgb), 0.25);
+}
+.button-tonal {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+/* Tabbar */
+.toolbar.tabbar {
+  --f7-tabbar-bg-color: #FFFFFF;
+  --f7-tabbar-link-active-color: var(--brand);
+  --f7-tabbar-link-inactive-color: var(--text-3);
+  --f7-tabbar-labels-height: 64px;
+}
+.toolbar.tabbar::before { background-color: transparent !important; }
+.tabbar .tab-link { transition: color 0.15s ease; }
+.tabbar-label { font-size: 11px; font-weight: 500; margin-top: 2px; }
+.tabbar .tab-link-active .tabbar-label { font-weight: 600; }
+
+/* ============================================================
+   Gender selection (2 cards)
+   ============================================================ */
+.gender-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 0 12px;
+}
+.gender-card {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 22px 8px 16px;
+  border: 2px solid transparent;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.15s ease;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: var(--shadow-sm);
+}
+.gender-card:active { transform: scale(0.97); }
+.gender-card .gender-icon { color: var(--text-3); transition: color 0.18s ease; }
+.gender-card .gender-label {
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.gender-card.active {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+.gender-card.active .gender-icon { color: var(--brand); }
+.gender-card.active .gender-label { color: var(--brand); }
+
+/* ============================================================
+   Compact metric input cards (Age, Poids, Taille)
+   ============================================================ */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 0 12px;
+  margin-bottom: 12px;
+}
+.metrics-grid.one-col { grid-template-columns: 1fr; }
+.metric-card {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 14px 12px 12px;
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+.metric-card .metric-label {
+  font-size: 12px;
+  color: var(--text-3);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.metric-value-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 8px 0 6px;
+}
+.metric-value-row input {
+  flex: 1;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  padding: 0;
+  width: 80px;
+  min-width: 60px;
+}
+.metric-value-row input::-webkit-outer-spin-button,
+.metric-value-row input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.metric-value-row input { -moz-appearance: textfield; }
+.metric-btn {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 22px;
+  font-weight: 500;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  line-height: 1;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.metric-btn:active { transform: scale(0.9); background: var(--brand); color: #fff; }
+.metric-card .metric-unit {
+  font-size: 12px;
+  color: var(--text-3);
+  font-weight: 500;
+}
+
+/* ============================================================
+   BMI Result block
+   ============================================================ */
+.result-block {
+  margin: 16px 12px 12px;
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 24px 18px;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  animation: slideUp 0.30s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   Speedometer (SVG)
+   ============================================================ */
+.speedo-wrap {
+  position: relative;
+  margin: 0 auto 4px;
+  max-width: 320px;
+}
+.speedo { display: block; width: 100%; height: auto; color: var(--text-3); }
+.speedo .speedo-labels text { fill: var(--text-3); font-weight: 600; }
+#speedo-needle {
+  transform-origin: 100px 100px;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.speedo-center {
+  position: absolute;
+  top: 58%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+.speedo-chip {
+  display: inline-block;
+  background: var(--brand);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 12px;
+  margin-bottom: 4px;
+  letter-spacing: 0.02em;
+}
+.bmi-value {
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.3s ease;
+}
+
+.bmi-category-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 14px 0 18px;
+}
+.bmi-category {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  transition: color 0.25s ease;
+}
+.bmi-motivation {
+  font-size: 13px;
+  color: var(--text-2);
+  font-style: italic;
+}
+
+/* ============================================================
+   Stats grid (4 health metrics)
+   ============================================================ */
+.stats-quad {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 4px 0 18px;
+}
+.stat-cell {
+  background: var(--surface-2);
+  border-radius: 12px;
+  padding: 12px 10px;
+  text-align: center;
+}
+.stat-cell .stat-label {
+  font-size: 11px;
+  color: var(--text-3);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.stat-cell .stat-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.stat-cell .stat-sub {
+  font-size: 10px;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+
+/* ============================================================
+   Classification table
+   ============================================================ */
+.classification-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 16px 0 10px;
+  text-align: left;
+}
+.classification-table {
+  background: var(--surface);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  text-align: left;
+  margin-bottom: 18px;
+}
+.cl-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  font-size: 13px;
+  color: var(--text-2);
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.2s ease;
+}
+.cl-row:last-child { border-bottom: none; }
+.cl-row.cl-row-active {
+  background: var(--brand-soft);
+  color: var(--text);
+  font-weight: 600;
+}
+.cl-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.cl-label { flex: 1; }
+.cl-range { font-variant-numeric: tabular-nums; color: var(--text-3); font-size: 12px; }
+.cl-row.cl-row-active .cl-range { color: var(--text); }
+
+/* Color modifiers for value + category */
+.cat-underweight { color: var(--bmi-underweight) !important; }
+.cat-normal      { color: var(--bmi-normal)      !important; }
+.cat-overweight  { color: var(--bmi-overweight)  !important; }
+.cat-obese-1     { color: var(--bmi-obese-1)     !important; }
+.cat-obese-2     { color: var(--bmi-obese-2)     !important; }
+.cat-obese-3     { color: var(--bmi-obese-3)     !important; }
+
+/* Gauge */
+.bmi-gauge { margin: 8px 0 22px; }
+.bmi-gauge-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 6px;
+  overflow: visible;
+  position: relative;
+  margin: 0 4px;
+}
+.gauge-seg { height: 100%; }
+.gauge-seg:first-child { border-top-left-radius: 6px; border-bottom-left-radius: 6px; }
+.gauge-seg:last-child  { border-top-right-radius: 6px; border-bottom-right-radius: 6px; }
+.seg-underweight { flex: 2.5; background: var(--bmi-underweight); }
+.seg-normal      { flex: 6.5; background: var(--bmi-normal);      }
+.seg-overweight  { flex: 5;   background: var(--bmi-overweight);  }
+.seg-obese-1     { flex: 5;   background: var(--bmi-obese-1);     }
+.seg-obese-2     { flex: 5;   background: var(--bmi-obese-2);     }
+.seg-obese-3     { flex: 4;   background: var(--bmi-obese-3);     }
+.bmi-pointer {
+  position: absolute;
+  top: -8px;
+  width: 4px;
+  height: 26px;
+  background: var(--text);
+  border-radius: 4px;
+  transform: translateX(-50%);
+  left: 50%;
+  transition: left 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+.bmi-pointer::after {
+  content: '';
+  position: absolute;
+  top: -6px; left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 6px solid var(--text);
+}
+.bmi-gauge-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text-3);
+  margin-top: 8px;
+  padding: 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.bmi-interpretation {
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--brand-soft);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+.bmi-recommendation {
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-2);
+  padding: 0 4px;
+  margin-bottom: 20px;
+}
+
+.bmi-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bmi-actions .button { width: 100%; }
+
+.legal-disclaimer {
+  font-size: 12px;
+  color: var(--text-3);
+  line-height: 1.5;
+  padding: 16px 24px 100px;
+  text-align: center;
+  font-style: italic;
+}
+
+/* ============================================================
+   History list
+   ============================================================ */
+.history-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 80px;
+}
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  background: transparent;
+}
+.history-item + .history-item .history-row {
+  border-top: 1px solid var(--border);
+}
+.history-bmi {
+  font-size: 22px;
+  font-weight: 700;
+  min-width: 64px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.history-info {
+  flex: 1; min-width: 0;
+}
+.history-cat {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+.history-date {
+  font-size: 12px;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+.history-meta {
+  font-size: 11px;
+  color: var(--text-3);
+  text-align: right;
+}
+
+/* ============================================================
+   Tips section
+   ============================================================ */
+.tips-card {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin: 8px 12px 12px;
+  box-shadow: var(--shadow-sm);
+  border-left: 4px solid var(--brand);
+}
+.tips-card.cat-normal      { border-left-color: var(--bmi-normal); }
+.tips-card.cat-underweight { border-left-color: var(--bmi-underweight); }
+.tips-card.cat-overweight  { border-left-color: var(--bmi-overweight); }
+.tips-card.cat-obese-1     { border-left-color: var(--bmi-obese-1); }
+.tips-card.cat-obese-2     { border-left-color: var(--bmi-obese-2); }
+.tips-card.cat-obese-3     { border-left-color: var(--bmi-obese-3); }
+.tips-card h4 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tips-card h4 .f7-icons { font-size: 20px; color: var(--brand); }
+.tips-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+/* Empty state */
+.empty-state-wrap {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 50vh;
+}
+.empty-state {
+  text-align: center;
+  padding: 32px 24px;
+  max-width: 320px;
+  margin: 0 auto;
+}
+.empty-state .f7-icons { color: var(--brand); opacity: 0.45; margin-bottom: 12px; }
+.empty-state .f7-icons.size-72 { font-size: 72px; }
+.empty-state h3 { font-size: 18px; font-weight: 700; color: var(--text); margin: 8px 0 6px; }
+.empty-state p { font-size: 14px; color: var(--text-2); margin: 0 0 16px; line-height: 1.5; }
+
+/* Status bar shim */
+.statusbar { height: env(safe-area-inset-top, 0); }
+
+/* ============================================================
+   DARK MODE
+   ============================================================ */
+.theme-dark {
+  --bg: #0B1020;
+  --surface: #161B2E;
+  --surface-2: #1E2440;
+  --text: #F1F5F9;
+  --text-2: #CBD5E1;
+  --text-3: #94A3B8;
+  --border: rgba(255,255,255,0.06);
+  --f7-page-bg-color: #0B1020;
+  --f7-list-bg-color: #161B2E;
+  --f7-text-color: #F1F5F9;
+  --f7-bars-bg-color: #0B1020;
+  --f7-tabbar-bg-color: #0B1020;
+}
+.theme-dark .bmi-interpretation { background: rgba(26, 115, 232, 0.15); }
